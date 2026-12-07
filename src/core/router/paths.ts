@@ -1,1 +1,0 @@
-export const PATHS={ROOT:'/',AUTH:{LOGIN:'/login',REGISTER:'/register',FORGOT_PASSWORD:'/forgot-password',RESET_PASSWORD:'/reset-password'},DASHBOARD:'/dashboard',PURCHASE_ORDERS:'/purchase-orders',ASN:{LIST:'/asn',CREATE:'/asn/create',DETAIL:'/asn/:id',EDIT:'/asn/:id/edit'},DOCUMENTS:{LABELS:'/documents/labels',PACKING_LIST:'/documents/packing-list'}} as const;

@@ -1,5 +1,0 @@
-import {Button,Stack,TextField,Typography} from '@mui/material';
-import {Link} from 'react-router-dom';
-import AuthLayout from '../../../shared/layouts/AuthLayout';
-import {PATHS} from '../../../core/router/paths';
-export default function LoginPage(){return <AuthLayout><Stack spacing={2.5}><Typography variant="h3">Iniciar sesión</Typography><Typography color="text.secondary">Bienvenido al portal de proveedores.</Typography><TextField label="Correo electrónico" type="email" disabled/><TextField label="Contraseña" type="password" disabled/><Button variant="contained" disabled>Iniciar sesión</Button><Button component={Link} to={PATHS.AUTH.FORGOT_PASSWORD}>¿Olvidaste tu contraseña?</Button><Button component={Link} to={PATHS.AUTH.REGISTER}>Vista de registro por invitación</Button>{import.meta.env.DEV&&<Button variant="outlined" component={Link} to={PATHS.DASHBOARD}>Explorar demostración</Button>}<Typography variant="caption" sx={{textAlign:'center'}}>Autenticación real pendiente de integración.</Typography></Stack></AuthLayout>}
