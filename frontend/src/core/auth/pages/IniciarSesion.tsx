@@ -16,11 +16,15 @@ const DESTINO_KEY = 'rehau:auth:destino';
 const CORREO_KEY = 'rehau:auth:correo';
 
 function obtenerDestino(path?: string): string {
+  if (path === '/apps') {
+    return path;
+  }
+
   if (path === '/suppliers' || path?.startsWith('/suppliers/')) {
     return path;
   }
 
-  return '/suppliers';
+  return '/apps';
 }
 
 export default function IniciarSesion() {

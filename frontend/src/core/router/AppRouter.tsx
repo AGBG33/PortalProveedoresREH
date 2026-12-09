@@ -8,6 +8,9 @@ import RecuperarContrasena from '../auth/pages/RecuperarContrasena';
 import RestablecerContrasena from '../auth/pages/RestablecerContrasena';
 
 import RequireAuth from '../auth/RequireAuth';
+import LayoutPrincipal from '../layouts/LayoutPrincipal';
+import InicioPlataforma from '../pages/InicioPlataforma';
+
 import { applications } from './appRegistry';
 
 function LegacyRedirect() {
@@ -28,7 +31,10 @@ function PlatformRoutes() {
       element: <Navigate to={AUTH_PATHS.LOGIN} replace />,
     },
 
-    // Rutas públicas
+    // ==========================================
+    // RUTAS PÚBLICAS
+    // ==========================================
+
     {
       path: AUTH_PATHS.LOGIN,
       element: <IniciarSesion />,
@@ -46,15 +52,16 @@ function PlatformRoutes() {
       element: <RestablecerContrasena />,
     },
 
-    // Rutas protegidas
+    // ==========================================
+    // RUTAS PROTEGIDAS
+    // ==========================================
+
     {
       element: <RequireAuth />,
 
       children: [
-        {
-          path: '/apps',
-          element: <Navigate to={applications[0].basePath} replace />,
-        },
+        // Compatibilidad con rutas anteriores
+
         {
           path: '/dashboard',
           element: <LegacyRedirect />,
@@ -72,7 +79,24 @@ function PlatformRoutes() {
           element: <LegacyRedirect />,
         },
 
-        ...applications.flatMap((app) => app.routes),
+        // Layout general de la plataforma
+
+        {
+          element: <LayoutPrincipal />,
+
+          children: [
+            // Inicio general de aplicaciones
+
+            {
+              path: '/apps',
+              element: <InicioPlataforma />,
+            },
+
+            // Aplicaciones registradas
+
+            ...applications.flatMap((app) => app.routes),
+          ],
+        },
       ],
     },
 
