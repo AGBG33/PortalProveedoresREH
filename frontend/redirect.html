@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Autenticación REHAU</title>
+  </head>
+
+  <body>
+    <p>Procesando autenticación...</p>
+
+    <script type="module">
+      import {
+        broadcastResponseToMainFrame
+      } from '@azure/msal-browser/redirect-bridge';
+
+      broadcastResponseToMainFrame().catch((error) => {
+        console.error('[AUTH BRIDGE] Error:', error);
+      });
+    </script>
+  </body>
+</html>
