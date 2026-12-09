@@ -12,6 +12,7 @@ import LayoutPrincipal from '../layouts/LayoutPrincipal';
 import InicioPlataforma from '../pages/InicioPlataforma';
 
 import { applications } from './appRegistry';
+import RequirePermission from '@/core/permissions/RequirePermission';
 
 function LegacyRedirect() {
   const { pathname, search, hash } = useLocation();
@@ -94,7 +95,10 @@ function PlatformRoutes() {
 
             // Aplicaciones registradas
 
-            ...applications.flatMap((app) => app.routes),
+            ...applications.map((app) => ({
+              element: <RequirePermission aplicacion={app.id} permisos={app.requiredPermission} />,
+              children: app.routes,
+            })),
           ],
         },
       ],

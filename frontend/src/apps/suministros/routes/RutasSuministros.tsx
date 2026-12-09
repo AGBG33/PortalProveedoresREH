@@ -1,5 +1,8 @@
 import { Outlet } from 'react-router-dom';
+
 import type { RouteObject } from 'react-router-dom';
+
+import RequirePermission from '@/core/permissions/RequirePermission';
 
 import { PATHS } from './rutas';
 
@@ -10,11 +13,18 @@ import Inicio from '../inicio/pages/Inicio';
 import ConsultarRelease from '../release/pages/ConsultarRelease';
 
 import CrearAsn from '../asn/pages/CrearAsn';
+
 import ConsultarAsn from '../asn/pages/ConsultarAsn';
+
 import DetalleAsn from '../asn/pages/DetalleAsn';
 
 import Etiquetas from '../etiquetas/pages/Etiquetas';
+
 import ListaEmpaque from '../packing_list/pages/ListaEmpaque';
+
+// ==========================================
+// RUTAS DEL MÓDULO SUMINISTROS
+// ==========================================
 
 export const rutasSuministros: RouteObject[] = [
   {
@@ -25,37 +35,116 @@ export const rutasSuministros: RouteObject[] = [
     ),
 
     children: [
+      // ======================================
+      // INICIO
+      // ======================================
+
       {
         path: PATHS.DASHBOARD,
-        element: <Inicio />,
+
+        element: (
+          <RequirePermission permisos="suministros.access">
+            <Inicio />
+          </RequirePermission>
+        ),
       },
+
+      // ======================================
+      // CONSULTA DE RELEASE
+      // ======================================
+
       {
         path: PATHS.PURCHASE_ORDERS,
-        element: <ConsultarRelease />,
+
+        element: (
+          <RequirePermission permisos="suministros.release.view">
+            <ConsultarRelease />
+          </RequirePermission>
+        ),
       },
+
+      // ======================================
+      // CREACIÓN DE ASN
+      // ======================================
+
       {
         path: PATHS.ASN.CREATE,
-        element: <CrearAsn key="create" />,
+
+        element: (
+          <RequirePermission permisos="suministros.asn.create">
+            <CrearAsn key="create" />
+          </RequirePermission>
+        ),
       },
+
+      // ======================================
+      // EDICIÓN DE ASN
+      // ======================================
+
       {
         path: PATHS.ASN.EDIT,
-        element: <CrearAsn key="edit" />,
+
+        element: (
+          <RequirePermission permisos={['suministros.asn.view', 'suministros.asn.edit']}>
+            <CrearAsn key="edit" />
+          </RequirePermission>
+        ),
       },
+
+      // ======================================
+      // CONSULTA DE ASN
+      // ======================================
+
       {
         path: PATHS.ASN.LIST,
-        element: <ConsultarAsn />,
+
+        element: (
+          <RequirePermission permisos="suministros.asn.view">
+            <ConsultarAsn />
+          </RequirePermission>
+        ),
       },
+
+      // ======================================
+      // DETALLE DE ASN
+      // ======================================
+
       {
         path: PATHS.ASN.DETAIL,
-        element: <DetalleAsn />,
+
+        element: (
+          <RequirePermission permisos="suministros.asn.view">
+            <DetalleAsn />
+          </RequirePermission>
+        ),
       },
+
+      // ======================================
+      // ETIQUETAS
+      // ======================================
+
       {
         path: PATHS.DOCUMENTS.LABELS,
-        element: <Etiquetas />,
+
+        element: (
+          <RequirePermission permisos="suministros.etiquetas.view">
+            <Etiquetas />
+          </RequirePermission>
+        ),
       },
+
+      // ======================================
+      // PACKING LIST
+      // ======================================
+
       {
         path: PATHS.DOCUMENTS.PACKING_LIST,
-        element: <ListaEmpaque />,
+
+        element: (
+          <RequirePermission permisos="suministros.packing_list.view">
+            <ListaEmpaque />
+          </RequirePermission>
+        ),
       },
     ],
   },

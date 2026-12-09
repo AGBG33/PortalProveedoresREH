@@ -54,6 +54,8 @@ INSTALLED_APPS = [
 
     # Núcleo de la plataforma
     "core.usuarios.apps.UsuariosConfig",
+    "core.aplicaciones.apps.AplicacionesConfig",
+    "core.permisos.apps.PermisosConfig",
 
     # Aplicaciones del portal
     "apps.gestion_accesos.apps.GestionAccesosConfig",
@@ -161,9 +163,10 @@ CORS_ALLOWED_ORIGINS = [
 # DJANGO REST FRAMEWORK
 # ==========================================
 
+
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework.authentication.SessionAuthentication",
+        "core.autenticacion.authentication.AzureADAuthentication",
     ],
 
     "DEFAULT_PERMISSION_CLASSES": [
@@ -171,8 +174,32 @@ REST_FRAMEWORK = {
     ],
 }
 
+
 # ==========================================
 # MODELO CENTRAL DE USUARIOS
 # ==========================================
 
 AUTH_USER_MODEL = "usuarios.Usuario"
+
+
+# ==========================================
+# MICROSOFT ENTRA ID
+# ==========================================
+
+AZURE_TENANT_ID = os.environ["AZURE_TENANT_ID"]
+
+AZURE_CLIENT_ID = os.environ["AZURE_CLIENT_ID"]
+
+AZURE_API_AUDIENCE = os.environ["AZURE_API_AUDIENCE"]
+
+AZURE_REQUIRED_SCOPE = os.environ["AZURE_REQUIRED_SCOPE"]
+
+AZURE_ISSUER = (
+    f"https://login.microsoftonline.com/"
+    f"{AZURE_TENANT_ID}/v2.0"
+)
+
+AZURE_JWKS_URL = (
+    f"https://login.microsoftonline.com/"
+    f"{AZURE_TENANT_ID}/discovery/v2.0/keys"
+)

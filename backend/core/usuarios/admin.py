@@ -34,8 +34,6 @@ class UsuarioAdmin(UserAdmin):
 
     readonly_fields = (
         "updated_at",
-        "azure_object_id",
-        "azure_tenant_id",
     )
 
     fieldsets = UserAdmin.fieldsets + (

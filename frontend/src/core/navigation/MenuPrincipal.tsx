@@ -13,9 +13,10 @@ import { Link, useLocation } from 'react-router-dom';
 
 import LogoRehau from '@/shared/components/LogoRehau';
 
-import { applications } from '@/core/router/appRegistry';
+import { usePermissions } from '@/core/permissions/usePermissions';
 
 import MenuAplicacion from './MenuAplicacion';
+import { useSession } from '@/core/session/useSession';
 
 interface MenuPrincipalProps {
   onNavigate: () => void;
@@ -32,13 +33,13 @@ export default function MenuPrincipal({ onNavigate }: MenuPrincipalProps) {
   // INFORMACIÓN DEL USUARIO
   // ==========================================
 
-  const cuenta = instance.getActiveAccount() ?? accounts[0];
+  const { usuario } = useSession();
 
-  const nombre = cuenta?.name || 'Usuario';
+  const cuenta = instance.getActiveAccount() ?? (accounts.length === 1 ? accounts[0] : undefined);
 
-  const claims = cuenta?.idTokenClaims;
+  const nombre = usuario?.nombre_completo || 'Usuario';
 
-  const correo = (typeof claims?.email === 'string' ? claims.email : cuenta?.username) ?? '';
+  const correo = usuario?.email || '';
 
   const iniciales = nombre
     .split(' ')
@@ -84,7 +85,7 @@ export default function MenuPrincipal({ onNavigate }: MenuPrincipalProps) {
   // registradas en el frontend.
   // Django determinará los accesos posteriormente.
 
-  const aplicacionesDisponibles = applications;
+  const { aplicacionesDisponibles } = usePermissions();
 
   // ==========================================
   // MENÚ PRINCIPAL

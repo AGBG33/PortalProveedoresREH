@@ -3,21 +3,19 @@ import { Box, Button, Card, CardContent, Stack, Typography } from '@mui/material
 import ArrowForwardOutlined from '@mui/icons-material/ArrowForwardOutlined';
 
 import { Link } from 'react-router-dom';
-import { useMsal } from '@azure/msal-react';
+import { useSession } from '@/core/session/useSession';
 
-import { applications } from '@/core/router/appRegistry';
+import { usePermissions } from '@/core/permissions/usePermissions';
 
 export default function InicioPlataforma() {
-  const { instance, accounts } = useMsal();
+  const { usuario } = useSession();
 
-  const cuenta = instance.getActiveAccount() ?? accounts[0];
-
-  const nombre = cuenta?.name || 'Usuario';
+  const nombre = usuario?.nombre_completo || 'Usuario';
 
   // Temporalmente se muestran las aplicaciones registradas.
   // Posteriormente se filtrarán mediante permisos de Django.
 
-  const aplicacionesDisponibles = applications;
+  const { aplicacionesDisponibles } = usePermissions();
 
   return (
     <Stack spacing={4}>
