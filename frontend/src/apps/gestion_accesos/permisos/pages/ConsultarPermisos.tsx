@@ -1,0 +1,15 @@
+import { useEffect, useState } from 'react';
+import { Alert, Box, Button, Chip, CircularProgress, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from '@mui/material';
+import RefreshOutlined from '@mui/icons-material/RefreshOutlined';
+import { consultarPermisos } from '../../roles/services/roles.service';
+import type { PermisoPortal } from '../../roles/tipos';
+export default function ConsultarPermisos(){
+  const [permisos,setPermisos]=useState<PermisoPortal[]>([]);const [buscar,setBuscar]=useState('');const [cargando,setCargando]=useState(true);const [error,setError]=useState('');const [revision,setRevision]=useState(0);
+  useEffect(()=>{const c=new AbortController();consultarPermisos(c.signal).then(d=>{if(!c.signal.aborted){setPermisos(d);setError('');}}).catch(e=>{if(!c.signal.aborted){setPermisos([]);setError(e instanceof Error?e.message:'Error de consulta.');}}).finally(()=>{if(!c.signal.aborted)setCargando(false);});return()=>c.abort();},[revision]);
+  const filtrados=permisos.filter(p=>`${p.codigo} ${p.nombre} ${p.aplicacion_nombre}`.toLowerCase().includes(buscar.trim().toLowerCase()));
+  return <Stack spacing={3}><Stack direction={{xs:'column',sm:'row'}} spacing={2} sx={{justifyContent:'space-between',alignItems:{sm:'center'}}}><Box><Typography variant="caption" color="text.secondary">Gestión de accesos / Permisos</Typography><Typography variant="h3" sx={{my:1}}>Permisos</Typography><Typography color="text.secondary">Catálogo de operaciones autorizables por aplicación.</Typography></Box><Button variant="outlined" startIcon={<RefreshOutlined/>} disabled={cargando} onClick={()=>{setCargando(true);setRevision(v=>v+1);}}>Actualizar</Button></Stack>
+    <Paper variant="outlined" sx={{p:3}}><TextField fullWidth size="small" label="Buscar permiso" value={buscar} onChange={e=>setBuscar(e.target.value)}/></Paper>{error&&<Alert severity="error">{error}</Alert>}{cargando&&<CircularProgress/>}
+    {!cargando&&!error&&[...new Set(filtrados.map(p=>p.aplicacion))].map(app=>{const grupo=filtrados.filter(p=>p.aplicacion===app);return <Paper key={app} variant="outlined" sx={{overflow:'hidden'}}><Stack direction="row" sx={{p:3,justifyContent:'space-between',alignItems:'center'}}><Typography variant="h6" sx={{fontWeight:700}}>{grupo[0]?.aplicacion_nombre}</Typography><Chip size="small" label={`${grupo.length} permisos`}/></Stack><TableContainer><Table size="small"><TableHead><TableRow sx={{bgcolor:'action.hover'}}><TableCell>PERMISO</TableCell><TableCell>CÓDIGO</TableCell><TableCell>ESTADO</TableCell></TableRow></TableHead><TableBody>{grupo.map(p=><TableRow key={p.id} hover><TableCell sx={{py:2}}>{p.nombre}</TableCell><TableCell sx={{overflowWrap:'anywhere'}}>{p.codigo}</TableCell><TableCell><Chip size="small" color={p.activo&&p.aplicacion_activa?'success':'default'} label={!p.aplicacion_activa?'Aplicación inactiva':p.activo?'Activo':'Inactivo'}/></TableCell></TableRow>)}</TableBody></Table></TableContainer></Paper>;})}
+    {!cargando&&!error&&!filtrados.length&&<Alert severity="info">No se encontraron permisos.</Alert>}
+  </Stack>;
+}

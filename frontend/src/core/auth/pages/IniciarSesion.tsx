@@ -8,6 +8,8 @@ import { useMsal, useIsAuthenticated } from '@azure/msal-react';
 
 import { InteractionStatus, AuthError, EventType } from '@azure/msal-browser';
 
+import { applications } from '@/core/router/appRegistry';
+
 import AuthLayout from '@/shared/layouts/AuthLayout';
 import { AUTH_PATHS } from '../paths';
 import { loginRequest } from '../msalConfig';
@@ -16,15 +18,39 @@ const DESTINO_KEY = 'rehau:auth:destino';
 const CORREO_KEY = 'rehau:auth:correo';
 
 function obtenerDestino(path?: string): string {
-  if (path === '/apps') {
-    return path;
+  if (
+    typeof path !== 'string' ||
+    !path.startsWith('/') ||
+    path.startsWith('//') ||
+    path.includes('\\') ||
+    /[\u0000-\u001F\u007F]/.test(path)
+  ) {
+    return '/apps';
   }
 
-  if (path === '/suppliers' || path?.startsWith('/suppliers/')) {
-    return path;
+  let destino: URL;
+
+  try {
+    destino = new URL(path, window.location.origin);
+  } catch {
+    return '/apps';
   }
 
-  return '/apps';
+  if (destino.origin !== window.location.origin) {
+    return '/apps';
+  }
+
+  const ruta = destino.pathname;
+
+  if (ruta === '/apps') {
+    return ruta;
+  }
+
+  const rutaRegistrada = applications.some(
+    (app) => ruta === app.basePath || ruta.startsWith(`${app.basePath}/`),
+  );
+
+  return rutaRegistrada ? ruta : '/apps';
 }
 
 export default function IniciarSesion() {

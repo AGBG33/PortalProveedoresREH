@@ -33,6 +33,8 @@ class UsuarioAdmin(UserAdmin):
     )
 
     readonly_fields = (
+        "azure_object_id",
+        "azure_tenant_id",
         "updated_at",
     )
 
